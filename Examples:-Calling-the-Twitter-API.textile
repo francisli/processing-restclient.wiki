@@ -20,6 +20,52 @@ void draw() {
 }
 </code></pre>
 
+h2. Parsing data from the Public Timeline
+
+This example demonstrates using the JSONObject to extract data from a JSON response.
+
+<pre><code>import com.francisli.processing.http.*;
+
+HttpClient client;
+
+void setup() {
+  client = new HttpClient(this, "api.twitter.com");
+  client.GET("/1/statuses/public_timeline.json");
+}
+
+void responseReceived(HttpRequest request, HttpResponse response) {
+  //// check for HTTP 200 success code
+  if (response.statusCode == 200) {
+    JSONObject results = response.getContentAsJSONObject();
+    //// we know Twitter returns a JSON array, so use size() and get() to access elements
+    for (int i = 0; i < results.size(); i++) {
+      //// get the next element in the array
+      JSONObject tweet = results.get(i);
+      
+      //// each element in the JSON array is an object/dictionary of metadata, 
+      //// so we use get() with String keys to fetch data
+      
+      //// we know text is a String value
+      String text = tweet.get("text").stringValue();
+      
+      //// we know user is another JSON object/dictionary
+      JSONObject user = tweet.get("user");
+      //// we know screen_name is a String value in the user object
+      String screen_name = user.get("screen_name").stringValue();
+      
+      println(screen_name + ": " + text);
+    }
+  } else {
+    //// output the entire response
+    println(response.getContentAsString());
+  }
+}
+
+void draw() {
+  
+}
+</code></pre>
+
 h2. Searching for Tweets
 
 This example demonstrates passing query parameters to a GET request.
