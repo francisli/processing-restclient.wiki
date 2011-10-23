@@ -91,3 +91,40 @@ void draw() {
   
 }
 </code></pre>
+
+h2. Posting a Status Update
+
+This example demonstrates setting up OAuth authorization and using the POST method to send data. First, you will need to set up an application with Twitter and generate a user token for your account.
+
+*Important:* Do not share your consumer secret and user token secret, or they can be used by anyone to post and abuse the system with your account! In this example, I've put placeholder String values for you to insert your own authorization data, but if you plan to share your code you should consider storing them in a separate file.
+
+<pre><code>import com.francisli.processing.http.*;
+
+HttpClient client;
+
+void setup() {
+  client = new HttpClient(this, "api.twitter.com");
+  //// using SSL is optional, but recommended
+  client.useSSL = true;
+  //// turn on OAuth request signing
+  client.useOAuth = true;
+  //// set up OAuth signing parameters
+  client.oauthConsumerKey = "<insert your app key here>";
+  client.oauthConsumerSecret = "<insert your app secret here>";
+  client.oauthAccessToken = "<insert your user token here>";
+  client.oauthAccessTokenSecret = "<insert your user token secrent>";
+  //// set up POST params
+  HashMap params = new HashMap();
+  params.put("status", "This is a tweet from a Processing sketch!");
+  client.POST("/1/statuses/update.json", params);
+}
+
+void responseReceived(HttpRequest request, HttpResponse response) {
+  println(response.statusCode + ": " + response.statusMessage);
+  println(response.getContentAsString());
+}
+
+void draw() {
+  
+}
+</code></pre>
