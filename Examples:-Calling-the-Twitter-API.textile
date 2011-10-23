@@ -128,3 +128,56 @@ void draw() {
   
 }
 </code></pre>
+
+h2. Posting a Status Update with an Image
+
+This example demonstrates sending the contents of a file with a POST request.
+
+<pre><code>import com.francisli.processing.http.*;
+
+HttpClient client;
+
+void setup() {
+  size(640, 480);
+  
+  //// draw a pretty picture
+  background(0);
+  noStroke();
+  float r = random(255);
+  float g = random(255);
+  float b = random(255);
+  for (int diameter = 640; diameter > 0; diameter -= 40) {
+    fill(r, g, b, 30);
+    ellipse(width/2, height/2, diameter, diameter);
+  }
+  
+  //// save current contents of frame to a file
+  save("sketch.png");
+  
+  client = new HttpClient(this, "upload.twitter.com");
+  //// using SSL is optional, but recommended
+  client.useSSL = true;
+  //// turn on OAuth request signing
+  client.useOAuth = true;
+  //// set up OAuth signing parameters
+  client.oauthConsumerKey = "<insert your app key here>";
+  client.oauthConsumerSecret = "<insert your app secret here>";
+  client.oauthAccessToken = "<insert your user token here>";
+  client.oauthAccessTokenSecret = "<insert your user token secrent>";
+  //// set up POST params
+  HashMap params = new HashMap();
+  params.put("status", "Posting from Processing with an image!");
+  HashMap files = new HashMap();
+  files.put("media[]", "sketch.png");
+  client.POST("/1/statuses/update_with_media.json", params, files);
+}
+
+void responseReceived(HttpRequest request, HttpResponse response) {
+  println(response.statusCode + ": " + response.statusMessage);
+  println(response.getContentAsString());
+}
+
+void draw() {
+  
+}
+</code></pre>
