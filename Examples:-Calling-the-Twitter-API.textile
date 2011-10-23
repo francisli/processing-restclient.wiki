@@ -23,13 +23,16 @@ void draw() {
 h2. Searching for Tweets
 
 This example demonstrates passing query parameters to a GET request.
+
 <pre><code>import com.francisli.processing.http.*;
 
 HttpClient client;
 
 void setup() {
   client = new HttpClient(this, "search.twitter.com");
+  //// instantiate a new HashMap
   HashMap params = new HashMap();
+  //// put key/value pairs that you want to send in the request
   params.put("q", "processing");
   client.GET("/search.json", params);
 }
