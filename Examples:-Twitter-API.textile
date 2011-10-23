@@ -2,6 +2,8 @@ h2. Fetching the Public Timeline
 
 This example demonstrates basic usage of the GET method to request data from a server.
 
+Details: "https://dev.twitter.com/docs/api/1/get/statuses/public_timeline":https://dev.twitter.com/docs/api/1/get/statuses/public_timeline
+
 <pre><code>import com.francisli.processing.http.*;
 
 HttpClient client;
@@ -23,6 +25,8 @@ void draw() {
 h2. Parsing data from the Public Timeline
 
 This example demonstrates using the JSONObject to extract data from a JSON response.
+
+Details: "https://dev.twitter.com/docs/api/1/get/statuses/public_timeline":https://dev.twitter.com/docs/api/1/get/statuses/public_timeline
 
 <pre><code>import com.francisli.processing.http.*;
 
@@ -70,6 +74,8 @@ h2. Searching for Tweets
 
 This example demonstrates passing query parameters to a GET request.
 
+Details: "https://dev.twitter.com/docs/api/1/get/search":https://dev.twitter.com/docs/api/1/get/search
+
 <pre><code>import com.francisli.processing.http.*;
 
 HttpClient client;
@@ -97,6 +103,8 @@ h2. Posting a Status Update
 This example demonstrates setting up OAuth authorization and using the POST method to send data. First, you will need to set up an application with Twitter and generate a user token for your account (see "Setting up a new app with Twitter":Setting-up-a-new-app-with-Twitter).
 
 *Important:* Do not share your consumer secret and user token secret, or they can be used by anyone to post and abuse the system with your account! In this example, I've put placeholder String values for you to insert your own authorization data, but if you plan to share your code you should consider storing them in a separate file.
+
+Details: "https://dev.twitter.com/docs/api/1/post/statuses/update":https://dev.twitter.com/docs/api/1/post/statuses/update
 
 <pre><code>import com.francisli.processing.http.*;
 
@@ -132,6 +140,8 @@ void draw() {
 h2. Posting a Status Update with an Image
 
 This example demonstrates sending the contents of a file with a POST request.
+
+Details: "https://dev.twitter.com/docs/api/1/post/statuses/update_with_media":https://dev.twitter.com/docs/api/1/post/statuses/update_with_media
 
 <pre><code>import com.francisli.processing.http.*;
 
