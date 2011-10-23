@@ -1,0 +1,21 @@
+h2. Fetching the Public Timeline
+
+This example demonstrates basic usage of the GET method to request data from a server.
+
+<pre><code>import com.francisli.processing.http.*;
+
+HttpClient client;
+
+void setup() {
+  client = new HttpClient(this, "api.twitter.com");
+  client.GET("/1/statuses/public_timeline.json");
+}
+
+void responseReceived(HttpRequest request, HttpResponse response) {
+  println(response.getContentAsString());
+}
+
+void draw() {
+  
+}
+</code></pre>
