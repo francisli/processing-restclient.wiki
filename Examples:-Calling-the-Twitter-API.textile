@@ -94,7 +94,7 @@ void draw() {
 
 h2. Posting a Status Update
 
-This example demonstrates setting up OAuth authorization and using the POST method to send data. First, you will need to set up an application with Twitter and generate a user token for your account.
+This example demonstrates setting up OAuth authorization and using the POST method to send data. First, you will need to set up an application with Twitter and generate a user token for your account (see "Setting up a new app with Twitter":Setting-up-a-new-app-with-Twitter).
 
 *Important:* Do not share your consumer secret and user token secret, or they can be used by anyone to post and abuse the system with your account! In this example, I've put placeholder String values for you to insert your own authorization data, but if you plan to share your code you should consider storing them in a separate file.
 
