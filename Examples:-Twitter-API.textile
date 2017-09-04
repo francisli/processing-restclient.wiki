@@ -99,3 +99,73 @@ void draw() {
   
 }
 </code></pre>
+
+h2. Posting media with a status update
+
+This demonstrates how you can include binary files in your sketch file to uploads and parsing JSON responses.
+
+```
+import com.francisli.processing.restclient.*;
+
+RESTClient uploadClient, client;
+HttpRequest mediaRequest, statusRequest;
+
+void setup() {
+  size(640, 480);
+  
+  //// draw a pretty picture
+  background(0);
+  noStroke();
+  float r = random(255);
+  float g = random(255);
+  float b = random(255);
+  for (int diameter = 640; diameter > 0; diameter -= 40) {
+    fill(r, g, b, 30);
+    ellipse(width/2, height/2, diameter, diameter);
+  }
+  
+  //// save current contents of frame to a file
+  save("sketch.png");
+
+  uploadClient = new RESTClient(this, "upload.twitter.com");
+  uploadClient.logging = true;
+  uploadClient.useSSL = true;
+  uploadClient.useOAuth = true;
+  client.oauthConsumerKey = "insert your app consumer key here";
+  client.oauthConsumerSecret = "insert your app consumer secret here";
+  client.oauthAccessToken = "insert your user access token here";
+  client.oauthAccessTokenSecret = "insert your user access token secret here";
+
+  client = new RESTClient(this, "api.twitter.com");
+  client.useSSL = true;
+  client.useOAuth = true;
+  client.oauthConsumerKey = "insert your app consumer key here";
+  client.oauthConsumerSecret = "insert your app consumer secret here";
+  client.oauthAccessToken = "insert your user access token here";
+  client.oauthAccessTokenSecret = "insert your user access token secret here";
+  
+  //// set up POST params
+  HashMap files = new HashMap();
+  files.put("media", "sketch.png");
+  mediaRequest = uploadClient.POST("/1.1/media/upload.json", null, files);
+}
+
+void responseReceived(HttpRequest request, HttpResponse response) {
+  println(response.statusCode + ": " + response.statusMessage);
+  if (request == mediaRequest) {
+    JSONObject obj = response.getContentAsJSONObject();
+    String mediaId = obj.getString("media_id_string");
+    
+    HashMap params = new HashMap();
+    params.put("status", "Look at my sketch!");
+    params.put("media_ids", mediaId);
+    statusRequest = client.POST("/1.1/statuses/update.json", params);
+  } else if (request == statusRequest) {
+    println(response.getContentAsString());
+  }
+}
+
+void draw() {
+  
+}
+```
